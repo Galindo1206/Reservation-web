@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ReservaPro WhatsApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="ReservaPro">
+        <span class="brand-mark">R</span>
+        <span>ReservaPro</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#reservar">Reservar</a>
+        <a href="#admin">Admin</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <img class="hero-media" src="assets/reservation-hero.png" alt="Escritorio profesional con calendario, telefono y herramientas de servicio">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Reservas con confirmacion por WhatsApp</p>
+          <h1>Sistema web para turnos de barberias, clinicas y esteticas</h1>
+          <p class="hero-copy">Gestiona disponibilidad, clientes y confirmaciones desde una experiencia responsive lista para operar.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#reservar">Crear reserva</a>
+            <a class="button ghost" href="#admin">Ver panel</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell" id="reservar" aria-labelledby="booking-title">
+        <div class="section-heading">
+          <p class="eyebrow">Agenda online</p>
+          <h2 id="booking-title">Nueva reserva</h2>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-form" id="bookingForm">
+            <div class="form-grid">
+              <label>
+                Servicio
+                <select id="service" required>
+                  <option value="Corte premium">Corte premium</option>
+                  <option value="Barba y perfilado">Barba y perfilado</option>
+                  <option value="Consulta estetica">Consulta estetica</option>
+                  <option value="Control clinico">Control clinico</option>
+                </select>
+              </label>
+
+              <label>
+                Fecha
+                <input id="date" type="date" required>
+              </label>
+            </div>
+
+            <div>
+              <div class="label-row">
+                <span>Horarios disponibles</span>
+                <small id="slotHint">Selecciona una fecha</small>
+              </div>
+              <div class="slots" id="slots" role="radiogroup" aria-label="Horarios disponibles"></div>
+              <input id="time" type="hidden" required>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                Nombre
+                <input id="name" type="text" placeholder="Nombre del cliente" autocomplete="name" required>
+              </label>
+              <label>
+                Telefono
+                <input id="phone" type="tel" placeholder="+1 555 000 0000" autocomplete="tel" required>
+              </label>
+            </div>
+
+            <label>
+              Nota
+              <textarea id="notes" rows="4" placeholder="Preferencias, motivo de visita o detalles importantes"></textarea>
+            </label>
+
+            <button class="button primary full" type="submit">Guardar y enviar a WhatsApp</button>
+          </form>
+
+          <aside class="summary" aria-label="Resumen">
+            <div class="summary-card">
+              <span class="summary-kicker">Disponibilidad</span>
+              <strong id="availableCount">0 horarios</strong>
+              <p>Los horarios ocupados se bloquean automaticamente segun las reservas guardadas en este navegador.</p>
+            </div>
+            <div class="summary-card">
+              <span class="summary-kicker">WhatsApp destino</span>
+              <label class="compact">
+                Numero del negocio
+                <input id="businessPhone" type="tel" placeholder="Ej: 15551234567">
+              </label>
+              <p>Usa codigo de pais y numero, sin espacios ni simbolos, para abrir el chat correcto.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="shell admin-shell" id="admin" aria-labelledby="admin-title">
+        <div class="section-heading">
+          <p class="eyebrow">Panel simple</p>
+          <h2 id="admin-title">Administracion</h2>
+        </div>
+
+        <div class="admin-toolbar">
+          <label>
+            Filtrar por fecha
+            <input id="filterDate" type="date">
+          </label>
+          <button class="button secondary" id="clearFilter" type="button">Limpiar filtro</button>
+          <button class="button danger" id="clearReservations" type="button">Borrar reservas</button>
+        </div>
+
+        <div class="stats" aria-label="Resumen de reservas">
+          <div><span id="totalReservations">0</span><small>Total</small></div>
+          <div><span id="confirmedReservations">0</span><small>Confirmadas</small></div>
+          <div><span id="pendingReservations">0</span><small>Pendientes</small></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Servicio</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="reservationTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
